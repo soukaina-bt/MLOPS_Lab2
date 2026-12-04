@@ -1,3 +1,4 @@
+
 from __future__ import annotations
 
 
@@ -152,7 +153,7 @@ def load_model_if_needed() -> tuple[str, Any]:
     Exceptions
     ----------
     FileNotFoundError
-        Si le modèle indiqué dans le registry n'existe pas sur disque.
+        Si le fichier indiqué dans le registry n'existe pas sur disque.
     """
     name = get_current_model_name()
 
@@ -291,9 +292,11 @@ def predict(req: PredictRequest) -> dict[str, Any]:
         ) from exc
     latency_ms = (time.perf_counter() - start) * 1000.0
 
+    # Génération d'un identifiant si le client n'en fournit pas
+    request_id = req.request_id or f"req_{time.time_ns()}"
 
     out: dict[str, Any] = {
-        "request_id": req.request_id,
+        "request_id": request_id,
         "model_version": model_name,
         "prediction": pred,
         "probability": round(proba, 6),
