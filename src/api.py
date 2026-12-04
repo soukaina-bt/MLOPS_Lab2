@@ -268,14 +268,22 @@ def predict(req: PredictRequest) -> dict[str, Any]:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
 
 
-    # Normalisation minimale côté API (cohérente avec le prétraitement)
-    features = {
-        "tenure_months": req.tenure_months,
-        "num_complaints": req.num_complaints,
-        "avg_session_minutes": req.avg_session_minutes,
-        "plan_type": req.plan_type.strip().lower(),
-        "region": req.region.strip().upper(),
-    }
+plan_type = req.plan_type.strip().lower()
+region = req.region.strip().upper()
+
+if not plan_type or not region:
+    raise HTTPException(
+        status_code=400,
+        detail="plan_type and region must not be empty."
+    )
+
+features = {
+    "tenure_months": req.tenure_months,
+    "num_complaints": req.num_complaints,
+    "avg_session_minutes": req.avg_session_minutes,
+    "plan_type": plan_type,
+    "region": region,
+}
 
 
     X_df = pd.DataFrame([features])
