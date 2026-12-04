@@ -109,7 +109,7 @@ def generate_churn_dataset(n: int, seed: int = 42) -> pd.DataFrame:
     plan_type = rng.choice(
         ["basic", "premium"],
         size=n,
-        p=[0.72, 0.28],
+        p=[0.73, 0.28],
     )
     region = rng.choice(
         ["NA", "EU", "AF", "AS"],
